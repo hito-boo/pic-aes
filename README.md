@@ -1,2 +1,10 @@
-# pic-aes
-Este repositório armazena o código e os resultados do Projeto de Iniciação Científica (PIC) intitulado "Avaliação automática de redações utilizando Transformers".
+# Avaliação automática de redações utilizando Transformers
+Este repositório contém o código e os resultados do Projeto de Iniciação Científica (PIC) "Avaliação automática de redações utilizando Transformers", desenvolvido por Vitor da Rocha Machado, graduando de Ciência da Computação na Universidade Estadual de Maringá, sob orientação da professora doutora Valéria Delisandra Feltrim.
+## Córpus utilizado
+Foi utilizado um subconjunto filtrado do córpus público disponibilizado por Silveira et al. (2024), cujo projeto encontra-se em um [repositório](https://github.com/kamel-usp/aes_enem). O conjunto completo está disponível na plataforma [Hugging Face](https://huggingface.co/datasets/kamel-usp/aes_enem_dataset). As redações pertencem à partição "_Source A With Graders_", a qual foi baixada, filtrada e armazenada neste repositório por questões de praticidade.
+## Código construído
+A pasta "modelos" reúne o código dos preditores (classificador e regressor), baseados no modelo _BERTimbau-base_ e ajustados via biblioteca Simple Transformers. A execução dos notebooks gera duas novas pastas (*cache_dir* e _runs_) dentro de "modelos" e armazena dados de saída em "_outputs_", organizados de acordo com a competência utilizada como base.
+## Resultados obtidos
+A pasta "resultados" contém registros de diferentes treinamentos realizados para cada competência. Foram testadas diferentes parametrizações, com extração de métricas para avaliação do modelo, como Quadratic Weighted Kappa (QWK), Root Mean Squared Error (RMSE), além de métricas de classificação (acurácia, F1-Score e matriz de confusão). Os treinamentos de melhor desempenho em cada competência estão indicados no nome do arquivo de registro.
+## Orientações gerais
+Para execução, recomenda-se Python 3.10+ e a instalação das dependências do arquivo _requirements.txt_. Os dados de saída podem ocupar cerca de 45 GB, sendo necessário atentar-se ao espaço de armazenamento. Embora o uso de GPU seja recomendado, é possível desativá-la nos parâmetros.
